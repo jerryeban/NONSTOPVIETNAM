@@ -83,87 +83,178 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
     
 
-/* ===== JERRY EBAN PURPLE ANIMATION ===== */
 
-/* Nền tím chuyển động */
+/* ===== JERRY EBAN - NEON PURPLE EFFECTS ===== */
+
+/* Nền tím chuyển động rõ ràng */
 body {
-  background-size: 200% 200%;
-  animation: backgroundMove 12s ease-in-out infinite alternate;
+  position: relative;
+  isolation: isolate;
 }
 
-/* Card xuất hiện mượt */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 25% 35%,
+      rgba(151, 52, 224, .22), transparent 35%),
+    radial-gradient(ellipse at 75% 65%,
+      rgba(92, 35, 170, .22), transparent 38%);
+  animation: ambientMove 9s ease-in-out infinite alternate;
+}
+
+/* Card xuất hiện */
 .card {
-  animation: cardEnter 1s ease-out both;
+  animation: cardEnter .9s cubic-bezier(.2,.8,.2,1) both;
+  border-color: rgba(190, 125, 255, .4);
 }
 
-/* Ánh tím phía trên card */
+/* Ánh sáng chạy quanh viền card */
+.card {
+  background:
+    linear-gradient(155deg,
+      rgba(30,20,44,.96),
+      rgba(13,10,20,.97)) padding-box;
+  position: relative;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 10%,
+    rgba(214,168,255,.85) 35%,
+    transparent 55%,
+    rgba(151,76,230,.7) 80%,
+    transparent
+  );
+  background-size: 250% 250%;
+  animation: borderFlow 5s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Vầng sáng phía trên */
 .card::before {
   animation: glowMove 4s ease-in-out infinite alternate;
 }
 
-/* Avatar nhấp nháy ánh sáng */
+/* Avatar phát sáng nhưng giữ vòng sáng gốc */
 .avatar {
-  animation: avatarGlow 3s ease-in-out infinite;
+  animation: avatarPulse 2.8s ease-in-out infinite;
 }
 
-/* Nút Telegram phát sáng */
+/* Nút Telegram */
 .link.primary {
-  animation: telegramGlow 2.5s ease-in-out infinite;
+  position: relative;
+  animation: buttonPulse 2s ease-in-out infinite;
+  overflow: hidden;
 }
 
-/* Hiệu ứng di chuột */
+/* Vệt sáng lướt qua nút */
+.link.primary::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 45%;
+  height: 200%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.25),
+    transparent
+  );
+  animation: shine 3.5s ease-in-out infinite;
+}
+
+/* Hover */
+.link {
+  transition: transform .25s ease,
+              box-shadow .25s ease,
+              border-color .25s ease;
+}
+
 .link:hover {
-  transform: translateY(-5px) scale(1.02);
+  transform: translateY(-5px) scale(1.025);
+  box-shadow: 0 10px 32px rgba(166,85,240,.3);
 }
 
-/* Các chuyển động */
-@keyframes backgroundMove {
-  0% { background-position: 0% 0%; }
-  100% { background-position: 100% 100%; }
+/* Keyframes */
+@keyframes ambientMove {
+  from { transform: translate(-3%, -2%) scale(1); }
+  to   { transform: translate(3%, 2%) scale(1.12); }
 }
 
 @keyframes cardEnter {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(28px) scale(.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
+}
+
+@keyframes borderFlow {
+  from { background-position: 0% 0%; }
+  to   { background-position: 100% 100%; }
 }
 
 @keyframes glowMove {
   from {
-    opacity: .15;
-    transform: translateX(-50%) scale(.8);
+    opacity: .18;
+    transform: translateX(-50%) scale(.85);
   }
   to {
-    opacity: .45;
+    opacity: .5;
     transform: translateX(-50%) scale(1.2);
   }
 }
 
-@keyframes avatarGlow {
+@keyframes avatarPulse {
   0%, 100% {
-    box-shadow: 0 0 10px #9333ea;
+    box-shadow:
+      0 0 0 7px rgba(169,92,231,.08),
+      0 0 20px rgba(174,91,245,.25);
   }
   50% {
-    box-shadow: 0 0 25px #a855f7,
-                0 0 45px #9333ea;
+    box-shadow:
+      0 0 0 9px rgba(169,92,231,.15),
+      0 0 38px rgba(174,91,245,.65);
   }
 }
 
-@keyframes telegramGlow {
+@keyframes buttonPulse {
   0%, 100% {
-    box-shadow: 0 5px 15px rgba(147,51,234,.2);
+    box-shadow: 0 8px 22px rgba(137,62,190,.2);
   }
   50% {
-    box-shadow: 0 5px 35px rgba(168,85,247,.7),
-                0 0 15px rgba(192,132,252,.4);
+    box-shadow:
+      0 8px 35px rgba(168,85,247,.65),
+      0 0 18px rgba(192,132,252,.35);
   }
 }
 
+@keyframes shine {
+  0%, 15% { left: -80%; }
+  65%, 100% { left: 140%; }
+}
+
+/* Tôn trọng cài đặt giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
