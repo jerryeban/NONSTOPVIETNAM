@@ -82,6 +82,124 @@
     .dot { display: inline-block; width: 5px; height: 5px; margin: 0 7px 1px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 10px var(--purple); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
   </style>
+  
+/* ===== JERRY EBAN - DARK PURPLE EFFECTS ===== */
+
+/* Card xuất hiện khi mở trang */
+.card {
+  animation: cardEnter 1s cubic-bezier(.2,.75,.25,1) both;
+}
+
+/* Ánh sáng tím chuyển động phía sau */
+body::after {
+  content: "";
+  position: fixed;
+  width: 55vmax;
+  height: 55vmax;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(155, 75, 232, .18),
+    transparent 70%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+  animation: ambientGlow 9s ease-in-out infinite alternate;
+}
+
+/* Avatar phát sáng nhịp nhàng */
+.avatar {
+  animation: avatarPulse 3s ease-in-out infinite;
+}
+
+/* Nút Telegram phát sáng */
+.link.primary {
+  animation: buttonGlow 3s ease-in-out infinite;
+}
+
+/* Hiệu ứng khi nhấn nút */
+.link:active {
+  transform: scale(.96);
+}
+
+/* Ánh sáng lướt qua khung */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(210, 160, 255, .08) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: cardShine 8s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes avatarPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px #9333ea;
+  }
+  50% {
+    box-shadow: 0 0 35px #c084fc,
+                0 0 55px rgba(168, 85, 247, .4);
+  }
+}
+
+@keyframes buttonGlow {
+  0%, 100% {
+    box-shadow: 0 5px 20px rgba(147, 51, 234, .2);
+  }
+  50% {
+    box-shadow: 0 5px 35px rgba(168, 85, 247, .55);
+  }
+}
+
+@keyframes ambientGlow {
+  from {
+    opacity: .45;
+    scale: .9;
+  }
+  to {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+@keyframes cardShine {
+  0%, 75%, 100% {
+    transform: translateX(-120%);
+  }
+  90% {
+    transform: translateX(120%);
+  }
+}
+
+/* Tôn trọng cài đặt giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 </head>
 <body>
   <main class="wrap">
