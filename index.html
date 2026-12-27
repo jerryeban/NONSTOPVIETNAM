@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="Jerry Eban — Nonstop VietNam. Kết nối cộng đồng âm nhạc trên Telegram.">
+  <title>Jerry Eban | Nonstop VietNam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0912;
+      --panel: rgba(26, 18, 38, .78);
+      --purple: #b66cff;
+      --purple-bright: #d6a8ff;
+      --muted: #aaa0b8;
+      --line: rgba(190, 125, 255, .22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; display: grid; place-items: center;
+      padding: 28px 18px; font-family: "Manrope", system-ui, sans-serif;
+      color: #f7f1ff; background:
+        radial-gradient(ellipse at 50% 12%, rgba(126, 45, 190, .23), transparent 42%),
+        radial-gradient(ellipse at 8% 82%, rgba(83, 35, 130, .15), transparent 38%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .18;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
+    }
+    .wrap { width: min(100%, 430px); position: relative; }
+    .card {
+      position: relative; padding: 38px 25px 25px; border: 1px solid var(--line);
+      border-radius: 28px; background: linear-gradient(155deg, rgba(30, 20, 44, .92), rgba(13, 10, 20, .94));
+      box-shadow: 0 24px 90px rgba(0,0,0,.48), 0 0 55px rgba(153, 72, 220, .10);
+      overflow: hidden; text-align: center;
+    }
+    .card::before {
+      content: ""; position: absolute; width: 240px; height: 160px; top: -110px; left: 50%;
+      transform: translateX(-50%); border-radius: 50%; background: #9b4be8;
+      filter: blur(75px); opacity: .24;
+    }
+    .avatar {
+      width: 104px; height: 104px; margin: 0 auto 20px; display: grid; place-items: center;
+      border-radius: 50%; position: relative; isolation: isolate;
+      background: radial-gradient(circle at 35% 28%, #e4c3ff, #9b4de0 34%, #35164e 72%, #160d20);
+      border: 2px solid rgba(218, 174, 255, .85);
+      box-shadow: 0 0 0 7px rgba(169, 92, 231, .08), 0 0 34px rgba(174, 91, 245, .35);
+    }
+    .avatar::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(255,255,255,.23); border-radius: 50%; }
+    .avatar span { font-size: 34px; font-weight: 800; letter-spacing: -4px; text-shadow: 0 2px 16px #35104f; }
+    h1 { margin: 0; font-size: clamp(25px, 7vw, 31px); letter-spacing: -.9px; font-weight: 800; }
+    .subtitle { margin: 7px 0 0; color: var(--purple-bright); font-size: 15px; font-weight: 700; letter-spacing: .35px; }
+    .tagline { margin: 17px 0 27px; color: var(--muted); font-size: 12px; letter-spacing: 2.4px; font-weight: 700; }
+    .intro { color: #c7bdcf; font-size: 13px; line-height: 1.7; margin: 0 auto 25px; max-width: 290px; }
+    .links { display: grid; gap: 12px; }
+    .link {
+      min-height: 58px; display: flex; align-items: center; justify-content: center; gap: 11px;
+      padding: 15px 18px; border-radius: 15px; border: 1px solid var(--line);
+      background: linear-gradient(110deg, rgba(75, 39, 103, .62), rgba(34, 22, 48, .85));
+      color: #f7efff; text-decoration: none; font-size: 12px; font-weight: 800;
+      letter-spacing: 1.05px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .link.primary {
+      border-color: rgba(202, 147, 255, .68);
+      background: linear-gradient(110deg, #7135a0, #3b2055 75%);
+      box-shadow: 0 8px 28px rgba(137, 62, 190, .20), inset 0 1px rgba(255,255,255,.12);
+    }
+    .link:hover { transform: translateY(-3px); border-color: rgba(211, 169, 255, .8); box-shadow: 0 10px 28px rgba(140, 65, 194, .18); }
+    .link:focus-visible { outline: 2px solid var(--purple-bright); outline-offset: 4px; }
+    .telegram-icon { width: 19px; height: 19px; flex: 0 0 auto; }
+    footer { margin-top: 27px; color: #746780; font-size: 10px; letter-spacing: 2px; font-weight: 700; }
+    .dot { display: inline-block; width: 5px; height: 5px; margin: 0 7px 1px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 10px var(--purple); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-label="Jerry Eban Bio Link">
+      <div class="avatar" aria-label="Avatar chữ JE"><span>JE</span></div>
+      <h1>𝐽𝑒𝑟𝑟𝑦 𝐸𝑏𝑎𝑛</h1>
+      <p class="subtitle">𝑁𝑜𝑛𝑠𝑡𝑜𝑝 𝑉𝑖𝑒𝑡𝑁𝑎𝑚 🇻🇳</p>
+      <p class="tagline">MUSIC <span class="dot"></span> VIBES <span class="dot"></span> COMMUNITY</p>
+      <p class="intro">Chào mừng đến với không gian âm nhạc của Jerry Eban. Cùng kết nối và chia sẻ những giai điệu nonstop.</p>
+
+      <nav class="links" aria-label="Liên kết">
+        <a class="link primary" href="https://t.imem.me/nonstopvietnam" target="_blank" rel="noopener noreferrer">
+          <svg class="telegram-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21.5 3.7 18.3 20c-.24 1.15-.88 1.43-1.78.9l-4.9-3.62-2.36 2.27c-.26.26-.48.48-.98.48l.35-4.98 9.07-8.2c.4-.35-.09-.55-.62-.2L5.87 13.7 1.1 12.2c-1.04-.33-1.06-1.04.22-1.54L20 3.52c.86-.31 1.61.21 1.5.18Z" fill="currentColor"/>
+          </svg>
+          JOIN TELEGRAM GROUP
+        </a>
+      </nav>
+      <footer>WELCOME TO MY MUSIC WORLD</footer>
+    </section>
+  </main>
+</body>
+</html>
